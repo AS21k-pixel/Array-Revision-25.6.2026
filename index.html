@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Arrays Quiz with Google Sheets</title>
+</head>
+<body>
+<h2>Arrays Quiz (Google Sheets Enabled)</h2>
+<p>Name: <input id="name"></p>
+<button onclick="finishQuiz()">Test Submit to Sheet</button>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxaKjO6bskehQ7yR5Bwvw1oqjKzl7THdIlF09ej2znK-213T5YgNg9I2xYHlVVG6fKXLA/exec";
+
+function finishQuiz() {
+  const learnerAnswers = "Demo submission";
+  const score = 10;
+
+  fetch(SCRIPT_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      score: score,
+      answers: learnerAnswers
+    })
+  })
+  .then(r => r.text())
+  .then(msg => alert("Submitted: " + msg))
+  .catch(err => alert("Error: " + err));
+}
+</script>
+</body>
+</html>
